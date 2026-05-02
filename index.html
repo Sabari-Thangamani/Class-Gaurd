@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Classroom Monitoring System | Cinematic Story</title>
+    <meta name="description"
+        content="A cinematic storytelling website for Smart Classroom Monitoring System with scroll-driven scenes, AI detection flow, and premium interactive demo.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="loader" aria-hidden="true">
+        <div class="loader-core glass-panel">
+            <p class="loader-label">SMART CLASSROOM MONITORING SYSTEM</p>
+            <h1>Initializing AI Monitoring System...</h1>
+            <div class="loader-track"><span></span></div>
+        </div>
+    </div>
+
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+    <div id="cursor-glow" aria-hidden="true"></div>
+    <div class="fog-layer" aria-hidden="true"></div>
+    <div id="alert-flash" aria-hidden="true"></div>
+
+    <div class="ai-presence glass-panel" aria-live="polite">
+        <p class="ai-label">AI CORE STATUS</p>
+        <p id="ai-thought">Monitoring classroom...</p>
+    </div>
+
+    <div class="live-widgets">
+        <div class="widget glass-panel">
+            <span>Detection Accuracy</span>
+            <strong><span class="hud-count" data-target="98.7">0</span>%</strong>
+        </div>
+        <div class="widget glass-panel">
+            <span>Response Time</span>
+            <strong>&lt; <span class="hud-count" data-target="2">0</span> sec</strong>
+        </div>
+        <div class="widget glass-panel">
+            <span>Students Monitored</span>
+            <strong><span class="hud-count" data-target="42">0</span></strong>
+        </div>
+    </div>
+
+    <aside class="timeline" aria-label="Story timeline">
+        <div class="timeline-line"><span id="timeline-progress"></span></div>
+        <ul>
+            <li class="active" data-target="scene1">01</li>
+            <li data-target="scene2">02</li>
+            <li data-target="scene3">03</li>
+            <li data-target="scene4">04</li>
+            <li data-target="scene5">05</li>
+            <li data-target="scene6">06</li>
+            <li data-target="scene7">07</li>
+        </ul>
+    </aside>
+
+    <header class="topbar glass-panel">
+        <div class="brand">
+            <span class="brand-icon">🛡️</span>
+            <span>CLASS GUARD</span>
+        </div>
+        <div class="topbar-actions">
+            <button id="interactive-toggle" class="btn btn-secondary" aria-pressed="false">Interactive Mode: OFF</button>
+            <button id="live-demo-btn" class="btn btn-danger">Live Demo</button>
+            <a href="login.html" id="login-btn" class="btn btn-primary">Sign In</a>
+            <button id="fullscreen-btn" class="btn btn-secondary">Fullscreen</button>
+        </div>
+    </header>
+
+    <p class="fullscreen-hint">Press F to enter immersive mode</p>
+
+    <main>
+        <section id="scene1" class="scene calm" data-scene-index="0">
+            <div class="scene-bg scene-bg-grid"></div>
+            <div class="scene-content container" data-reveal>
+                <p class="scene-tag">SCENE 1</p>
+                <h2>A normal classroom begins...</h2>
+                <p class="scene-text">Students walk in, find their seats, and the day starts with calm focus.</p>
+            </div>
+            <div class="scene-video-wrap glass-panel" data-reveal>
+                <video class="story-video" muted loop playsinline preload="metadata" data-video-scene>
+                    <source src="Anime_students_entering_202604072210.mp4" type="video/mp4">
+                </video>
+                <div class="light-beam"></div>
+            </div>
+        </section>
+
+        <section id="scene2" class="scene lecture" data-scene-index="1">
+            <div class="scene-content container" data-reveal>
+                <p class="scene-tag">SCENE 2</p>
+                <h2>The lecture begins. Attention matters.</h2>
+                <p class="scene-text">The instructor enters, students settle, and focus becomes critical.</p>
+            </div>
+            <div class="scene-video-wrap glass-panel zoom-focus" data-reveal>
+                <video class="story-video" muted loop playsinline preload="metadata" data-video-scene>
+                    <source src="Male_teacher_enters_202604081401.mp4" type="video/mp4">
+                </video>
+                <div class="teacher-focus" data-interactive="teacher" title="Click teacher in Interactive Mode"></div>
+            </div>
+        </section>
+
+        <section id="scene3" class="scene warning" data-scene-index="2">
+            <div class="scene-content container" data-reveal>
+                <p class="scene-tag">SCENE 3</p>
+                <h2>But not everyone is focused...</h2>
+                <p class="scene-text">A student secretly uses a phone. The AI vision layer immediately reacts.</p>
+            </div>
+            <div class="scene-video-wrap glass-panel hud-wrap" data-reveal>
+                <video class="story-video" muted loop playsinline preload="metadata" data-video-scene>
+                    <source src="Male_student_using_202604081519.mp4" type="video/mp4">
+                </video>
+                <div class="hud-grid"></div>
+                <div class="hud-target" data-interactive="student" title="Click student in Interactive Mode"></div>
+                <p class="hud-label">AI Target Locked</p>
+            </div>
+        </section>
+
+        <section id="scene4" class="scene detection" data-scene-index="3">
+            <div class="scene-content container" data-reveal>
+                <p class="scene-tag">SCENE 4</p>
+                <h2>Mobile Usage Detected</h2>
+                <p class="scene-text">System confirms prolonged usage and starts a 20-second compliance timer.</p>
+            </div>
+            <div class="detection-panel glass-panel" data-reveal>
+                <div class="scan-lines"></div>
+                <p>Usage Timer</p>
+                <div class="timer"><span id="usage-timer">0</span><span>s</span></div>
+                <p class="timer-note">Threshold: 20 seconds</p>
+            </div>
+        </section>
+
+        <section id="scene5" class="scene alert" data-scene-index="4">
+            <div class="scene-content container" data-reveal>
+                <p class="scene-tag">SCENE 5</p>
+                <h2>Alert Triggered</h2>
+                <p class="scene-text">Policy violation confirmed. Alert is generated with student details.</p>
+            </div>
+            <article class="alert-card glass-panel" data-reveal>
+                <h3>Violation Detected</h3>
+                <p>Student: SABARI T</p>
+                <p>Reg No: 927624BAM039</p>
+                <p>Usage Time: 20+ seconds</p>
+                <p>Status: Violation Detected</p>
+            </article>
+            <div class="scene-video-wrap glass-panel" data-reveal>
+                <video class="story-video" muted loop playsinline preload="metadata" data-video-scene>
+                    <source src="Student_caught_using_202604090742.mp4" type="video/mp4">
+                </video>
+            </div>
+        </section>
+
+        <section id="scene6" class="scene message" data-scene-index="5">
+            <div class="scene-content container" data-reveal>
+                <p class="scene-tag">SCENE 6</p>
+                <h2>Message sent to Faculty</h2>
+                <p class="scene-text">Alert packet travels instantly to the faculty dashboard and mobile app.</p>
+            </div>
+            <div class="message-flow glass-panel" data-reveal>
+                <div class="phone-card">
+                    <div class="phone-shell">
+                        <div class="phone-notch"></div>
+                        <div class="phone-screen">📩 Alert Incoming</div>
+                    </div>
+                    <div class="phone-toast">Violation notification delivered</div>
+                </div>
+                <div class="signal-line"><span></span><span></span><span></span></div>
+                <div class="server-card">🧠 AI Core</div>
+            </div>
+        </section>
+
+        <section id="scene7" class="scene result" data-scene-index="6">
+            <div class="scene-content container" data-reveal>
+                <p class="scene-tag">SCENE 7</p>
+                <h2>Discipline improved. Learning restored.</h2>
+                <p class="scene-text">The classroom becomes attentive again. Monitoring becomes invisible support.</p>
+            </div>
+        </section>
+
+        <section id="dashboard-preview" class="after-section alt">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <p>MINI DASHBOARD PREVIEW</p>
+                    <h3>Live Monitoring Snapshot</h3>
+                </div>
+                <div class="dashboard-mini glass-panel" data-reveal>
+                    <div class="mini-graph" aria-label="Violations over time">
+                        <span style="--v:30%"></span>
+                        <span style="--v:52%"></span>
+                        <span style="--v:40%"></span>
+                        <span style="--v:68%"></span>
+                        <span style="--v:44%"></span>
+                        <span style="--v:22%"></span>
+                    </div>
+                    <div class="mini-stats">
+                        <p>Student Behavior Score: <strong>91/100</strong></p>
+                        <p>Alert History: <strong>3 resolved, 1 active</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="after-section">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <p>FEATURES</p>
+                    <h3>Powerful Capabilities</h3>
+                </div>
+                <div class="card-grid three">
+                    <article class="feature-card glass-panel" data-reveal><span>🎯</span>
+                        <h4>Mobile Usage Detection</h4>
+                    </article>
+                    <article class="feature-card glass-panel" data-reveal><span>🧠</span>
+                        <h4>AI Behavior Tracking</h4>
+                    </article>
+                    <article class="feature-card glass-panel" data-reveal><span>📡</span>
+                        <h4>Real-Time Alerts</h4>
+                    </article>
+                    <article class="feature-card glass-panel" data-reveal><span>📷</span>
+                        <h4>Smart Attendance</h4>
+                    </article>
+                    <article class="feature-card glass-panel" data-reveal><span>📊</span>
+                        <h4>Analytics Dashboard</h4>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="impact" class="after-section alt">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <p>MARKET IMPACT</p>
+                    <h3>Large-Scale Opportunity</h3>
+                </div>
+                <div class="card-grid two">
+                    <article class="impact-card glass-panel" data-reveal>
+                        <h4><span class="count" data-target="1.5">0</span>M+ Schools in India</h4>
+                        <p>Huge untapped opportunity for smart education monitoring systems.</p>
+                    </article>
+                    <article class="impact-card glass-panel" data-reveal>
+                        <h4>Scalable Across Campuses</h4>
+                        <p>Cloud-ready architecture supports district and state-level deployments.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="business" class="after-section">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <p>BUSINESS MODEL</p>
+                    <h3>SaaS Tier Structure</h3>
+                </div>
+                <div class="card-grid three">
+                    <article class="price-card glass-panel" data-reveal>
+                        <h4>Basic</h4>
+                        <p>Detection + alert notifications</p>
+                    </article>
+                    <article class="price-card glass-panel featured" data-reveal>
+                        <h4>Pro</h4>
+                        <p>Detection + attendance + analytics</p>
+                    </article>
+                    <article class="price-card glass-panel" data-reveal>
+                        <h4>Enterprise</h4>
+                        <p>Multi-campus dashboard + integrations</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="team" class="after-section alt">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <p>TEAM</p>
+                    <h3>Project Team</h3>
+                </div>
+                <div class="card-grid three">
+                    <article class="team-card glass-panel" data-reveal>
+                        <div class="avatar">🧑‍💻</div>
+                        <h4>Sabari T</h4>
+                        <p>Lead Developer</p>
+                    </article>
+                    <article class="team-card glass-panel" data-reveal>
+                        <div class="avatar">🤖</div>
+                        <h4>AI Engineer</h4>
+                        <p>Model and Detection</p>
+                    </article>
+                    <article class="team-card glass-panel" data-reveal>
+                        <div class="avatar">📊</div>
+                        <h4>Data Analyst</h4>
+                        <p>Insights and Reports</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="final" class="after-section final-impact">
+            <div class="container emotional-lines" data-reveal>
+                <p>One small distraction... can cost a future.</p>
+                <p>AI ensures focus. Discipline. Success.</p>
+            </div>
+            <div class="container final-box glass-panel" data-reveal>
+                <h3>This is not just monitoring...<br>This is the future of classrooms.</h3>
+                <div class="topbar-actions">
+                    <button class="btn btn-primary" id="launch-demo">Launch Demo</button>
+                    <a class="btn btn-danger" href="mailto:example@gmail.com">Contact</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="demo-modal" class="demo-modal" aria-hidden="true">
+        <div class="demo-card glass-panel">
+            <h4>Live Simulation</h4>
+            <ul id="demo-steps">
+                <li>Waiting to start...</li>
+            </ul>
+            <button id="close-demo" class="btn btn-primary">Close</button>
+        </div>
+    </div>
+
+    <div id="cinematic-outro" aria-hidden="true">
+        <p>Smart Classroom Monitoring System</p>
+        <h4>Powered by AI</h4>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
